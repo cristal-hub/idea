@@ -1,0 +1,67 @@
+{
+  "profile": "double_supertrend_macd_A",
+  "strategy": "double_supertrend_macd",
+  "ticker": "VKCO",
+  "timeframe": "1m",
+  "window": [
+    "2026-10-01",
+    "2026-11-30"
+  ],
+  "capital": 100000,
+  "fee_side_pct": 0.05,
+  "slippage_side_pct": 0.02,
+  "params": {
+    "st_slow_atr_length": 23,
+    "st_slow_factor": 10,
+    "st_fast_atr_length": 10,
+    "st_fast_factor": 3,
+    "macd_fast": 7,
+    "macd_slow": 10,
+    "macd_signal": 9,
+    "be_activation_pct": 0.13999999999999999,
+    "be_stop_level_pct": 0.13999999999999999,
+    "trail_activation_pct": 0.24,
+    "trail_step_pct": 0.5,
+    "trail_offset_pct": 0.4
+  },
+  "data": {
+    "csv": "/home/z/my-project/download/Samsung-V4-CORE-integration/data/cache/VKCO_1m_2026-09-24_2026-11-30.csv",
+    "candles": 55301,
+    "first_candle": "2026-09-24 06:59:00",
+    "last_candle": "2026-11-30 23:49:00",
+    "last_close": 218.05
+  },
+  "count_trades": 76,
+  "net_profit_rub": -7404.12,
+  "net_return_pct": -7.4041,
+  "gross_profit_rub": 11297.91,
+  "gross_loss_rub": 18702.02,
+  "commissions_rub": 7590.17,
+  "slippage_rub": 4720.2,
+  "profit_factor": 0.6041,
+  "max_drawdown_rub": 9137.92,
+  "max_drawdown_pct_of_capital": 9.1379,
+  "max_drawdown_pct_of_peak": 0.0,
+  "win_rate_pct": 39.47,
+  "avg_win_rub": 376.6,
+  "avg_loss_rub": -406.57,
+  "avg_trade_rub": -97.42,
+  "exits_initial_stop": 12,
+  "exits_breakeven": 46,
+  "exits_trailing": 18,
+  "open_position_at_end": {
+    "entry_time": "2026-11-30T16:44:00",
+    "entry_price": 219.9,
+    "qty": 454,
+    "current_stop": 216.8,
+    "stop_source": "initial_stop",
+    "max_price": 220.0,
+    "last_close": 218.05,
+    "unrealized_pnl_gross_est": -839.9,
+    "note": "позиция оставлена открытой (решение пользователя); в чистую прибыль не входит"
+  },
+  "signals_skipped_by_reason": {
+    "macd_not_above_signal": 2
+  },
+  "runtime_seconds": 0.507
+}
