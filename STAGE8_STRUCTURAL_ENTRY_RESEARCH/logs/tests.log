@@ -1,0 +1,25 @@
+[09:38:29] PASS test_atr_causal
+[09:38:29] PASS test_backtest_no_overlapping_positions
+[09:38:29] PASS test_confirmation_only_after_close_and_entry_not_before_next_open
+[09:38:29] PASS test_controls_matching_no_future
+[09:38:29] PASS test_costs_counted_once_per_side
+[09:38:29] PASS test_future_change_does_not_alter_past_signals
+[09:38:29] PASS test_h1_wait_window_exact
+[09:38:29] PASS test_h2_event_single_with_all_conditions
+[09:38:29] PASS test_horizon_mechanics_exact
+[09:38:29] PASS test_no_entry_after_session_end
+[09:38:29] PASS test_run_max_and_pullback_low_sequential
+[09:38:29] PASS test_scenario_gap
+[09:38:29] PASS test_scenario_missing_candle
+[09:38:29] PASS test_scenario_rise_pullback_breakdown
+[09:38:29] PASS test_scenario_rise_pullback_continuation
+[09:38:29] PASS test_scenario_selloff_continued_fall
+[09:38:29] PASS test_scenario_selloff_recovery
+[09:38:29] PASS test_scenario_session_end_horizon_incomplete
+[09:38:29] PASS test_scenario_sideways_no_signals
+[09:38:29] PASS test_scenario_steady_rise_no_pullback
+[09:38:29] PASS test_scenario_zero_atr
+[09:38:29] PASS test_scenario_zero_volume
+[09:38:29] PASS test_signal_unchanged_after_truncation
+[09:38:29] PASS test_stage7_markup_not_used
+--- 24 passed, 0 failed, 0 skipped in 0.2s ---

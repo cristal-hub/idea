@@ -1,0 +1,28 @@
+{
+ "files": {
+  "reports/CONTROL_COMPARISON_REPORT.md": "2d954b56efe1a963d72c19cb91615cc6fe87475ce3e914bc224f908dd87da6e5",
+  "reports/DATA_AND_STAGE7_VALIDATION.md": "889d88978b20430d6d4183c046e001ebf562e2b30d078614a45a63e5396378d5",
+  "reports/FINAL_CONCLUSIONS.md": "266ba914050ad42b04e9d49454e68e36be1b5ac7bd839a1db4823c904ea71e3c",
+  "reports/FINANCIAL_REPORT.md": "136fe3c5faa1890329ab9640c65891a54d91fa75d99ae73d7f43363d93340ed1",
+  "reports/H1_PULLBACK_REPORT.md": "5b00733e93363abb82be0b70a99db296e5e1e3cb3a2814f86e0cf5d0e0306bf3",
+  "reports/H2_SELLOFF_REPORT.md": "fd155bb5d9edf6a67eab38fb43ea55075b8ead779cb5f68f4c6d57ee617ccb20",
+  "results/bootstrap_results.csv": "436dc5cf2f7152a15a7ff6bad7d30c72ce0afbca1093fd850a2c776c975ebeb6",
+  "results/cancelled_scenarios.csv": "230344db1567e28f13db25a17a9fb11b253a09335d01fb448ebe248aeaa18d63",
+  "results/control_entries.csv": "c801cccc0e75e8733d483a6ea97ba634e82cc3374c813e0153d37416464b917d",
+  "results/h1_depth_family_IS.csv": "4fa9f18f3c8b791e4f70db8b56f633c3f51375d279922e305f6e4e42b06de07c",
+  "results/h1_entries.csv": "a717a3c8bd3523a52738dd8682566b138afe15d2531520e1a60e21bc472676e3",
+  "results/h1_episodes_raw.csv": "767bbee60e519e3c176c4876e9aaf6e68ca57fffb0fb85d3e678e7b20b820f25",
+  "results/h1_h2_entries_evaluated.csv": "6507f26adf1db781f196387941cc0fb02ec0766e6da9d8cd4b3ee13c96e81763",
+  "results/h1_sensitivity.csv": "80c08047c3ce8bd5375797c9a64d20a7206994dbe6babb9245c89ce50c31de41",
+  "results/h1_state_transitions.csv": "6eb7926dae6c580af0e5f9319035a6094277cffd7131072a4a2a7217d3ef1da9",
+  "results/h2_cuts_family_IS.csv": "f1943fd6bb9b0532343992d0b362c6fc0030122a5743a59dfdcafe05f3dd91e7",
+  "results/h2_entries.csv": "b0851563684f14d355615a961c00c1e1065d84ea0d4ed6e3aaa0d593394b9c2c",
+  "results/h2_events_raw.csv": "cca00520dd1952d3a92a0b01d23463a43e75f8e6bfed4fa2e1434447e5ef995b",
+  "results/horizon_stats.csv": "bc63f9e6920524135c3183b1432c90ebc7ed04b8dea6863ebdc1e395f3689700",
+  "results/monthly_pnl.csv": "08b582c183bde2538efd8f8fd2f3c58d4a39893c119f798978d9fee89a41cc84",
+  "results/paired_comparisons.csv": "4dd63663d07ce68635d54dea64de518eb67170b3e0396764fa20c08517f25061",
+  "results/validation_atr_top10.csv": "2355ccce61ebf6c3c09238bf8f21ce877593d0bdee351bcd7be5672981e234d1",
+  "results/validation_relvol_top10.csv": "f0b9420530b4fb016c7199965c4ab29ab34644b31fdf3cec710b70e222a3bd79",
+  "results/virtual_trades.csv": "45fb140b07c7bc8d367cd9caf3eea4dd9d540c5438ced435ca65c7c2003b75bd"
+ }
+}
