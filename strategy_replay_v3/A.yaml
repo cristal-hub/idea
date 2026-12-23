@@ -1,0 +1,42 @@
+# Профиль double_supertrend_macd_v2_A — вариант А (ранний безубыток)
+strategy: strategy_replay_v3
+profile_name: strategy_replay_v3_A
+ticker: VKCO
+board: TQBR
+timeframe: 1m
+direction: LONG
+max_positions: 1
+
+# издержки (ТЗ §7)
+fee_side: 0.0005          # комиссия 0,05% на сторону
+slippage_side: 0.0002     # проскальзывание 0,02% на сторону
+
+# индикаторы (не оптимизировать — ТЗ §3)
+st_slow_atr_length: 23    # МСТ: ATR length
+st_slow_factor: 10        # МСТ: factor
+st_fast_atr_length: 10    # БСТ: ATR length
+st_fast_factor: 3         # БСТ: factor
+macd_fast: 7
+macd_slow: 10
+macd_signal: 9
+
+# сопровождение — вариант А (сохранён от предыдущего исследования, ТЗ §8)
+be_activation_pct: 0.0014    # активация безубытка: +0,14%
+be_stop_level_pct: 0.0014    # уровень стопа после переноса: вход +0,14%
+trail_activation_pct: 0.0024 # активация трейлинга: +0,24% (затем +0,74%, +1,24%, ...)
+trail_step_pct: 0.005        # шаг обновления трейлинга: 0,5%
+trail_offset_pct: 0.004      # отступ трейлинга: 0,4% (стоп = max_цена * 0.996)
+
+# капитал и инструмент
+capital: 100000
+lot: 1        # уточняется по метаданным MOEX (data/meta/VKCO_meta.json)
+minstep: 0.05 # уточняется по метаданным MOEX
+
+# данные и окно (то же, что в предыдущем исследовании: 2 полных месяца + прогрев)
+data_csv: ../double_supertrend_macd_v2/data/cache/VKCO_1m_2026-09-24_2026-11-30.csv
+meta_json: ../double_supertrend_macd_v2/data/meta/VKCO_meta.json
+# ticks_csv: data/ticks/VKCO_ticks.csv   # реальные тики для INTRABAR (если есть)
+window_start: 2026-10-01
+window_end: 2026-11-30
+
+report_dir: reports
