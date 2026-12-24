@@ -84,6 +84,13 @@ class OpenSignalEngine:
                 in_window = False
 
             ts = pd.Timestamp(t)
+            # Intraday: no signal may be carried into another calendar day.
+            # Reset both the state machine and its stored signal timestamps.
+            if session_date != ts.date():
+                proc = SignalProcessor(journal)
+                sm = proc.sm
+                pending = None
+                session_date = ts.date()
             in_window = in_window and (7, 0) <= (ts.hour, ts.minute) < (22, 59)
 
             # БСТ на первом тике; МСТ и MACD обработаны на предыдущем закрытии.
