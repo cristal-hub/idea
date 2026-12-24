@@ -191,7 +191,8 @@ def main():
           f"Макс. просадка: {summary['max_drawdown_rub']} ₽ "
           f"({summary['max_drawdown_pct_of_capital']} % от капитала)")
     print(f"Выходы: первоначальный стоп={summary['exits_initial_stop']}, "
-          f"безубыток={summary['exits_breakeven']}, трейлинг={summary['exits_trailing']}")
+          f"безубыток={summary['exits_breakeven']}, трейлинг={summary['exits_trailing']}, "
+          f"закрытие сессии={summary['exits_session_close']}")
     print(f"Комиссии: {summary['commissions_rub']} ₽  "
           f"Проскальзывание: {summary['slippage_rub']} ₽")
     bought = summary["bst_flip_up_bought"]
