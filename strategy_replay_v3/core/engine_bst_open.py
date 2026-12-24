@@ -246,31 +246,3 @@ def _open_position_info(position, df):
         "note": "позиция оставлена открытой (решение пользователя); нереализованный "
                 "результат НЕ включён в чистую прибыль",
     }
-        journal.open_position = _open_position_info(position, df)
-        return journal
-
-
-def _open_position_info(position, df):
-    if position is None:
-        return None
-    last_close = float(df["close"].iloc[-1])
-    unrealized = (last_close - position.entry_exec) * position.qty
-    return {
-        "entry_time": position.entry_time,
-        "entry_ref": position.entry_ref,
-        "entry_exec": position.entry_exec,
-        "qty": position.qty,
-        "mst_signal_time": position.signal_time["mst"],
-        "macd_cross_time": position.signal_time["macd"],
-        "bst_signal_time": position.signal_time["bst"],
-        "signal_price": position.signal_price,
-        "initial_stop": position.initial_stop,
-        "be_time": position.be_time, "trail_time": position.trail_time,
-        "max_price": position.max_price, "max_time": position.max_time,
-        "final_stop": position.stop, "stop_source": position.stop_source,
-        "last_close": last_close,
-        "unrealized_pnl_gross_est": unrealized,
-        "comm_buy": position.comm_buy, "slip_buy": position.slip_buy,
-        "note": "позиция оставлена открытой (решение пользователя); нереализованный "
-                "результат НЕ включён в чистую прибыль",
-    }
