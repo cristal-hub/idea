@@ -156,10 +156,14 @@ def main():
             raise TickDataUnavailable(
                 f"В указанных тиках нет данных внутри окна {ws}..{we}: {ticks_desc}. "
                 "INTRABAR-прогон не выполняется.")
-        warm_df, _ = warmup_window_split(df, cfg["window_start"])
+        # Тики могут покрывать лишь часть запрошенного окна. Прогреваем индикаторы
+        # всеми доступными свечами строго до первой тикововой минуты.
+        first_tick_minute = pd.Timestamp(ticks["time"].iloc[0]).floor("min")
+        warm_df = df[df["begin"] < first_tick_minute].reset_index(drop=True)
         engine = IntrabarEngine(cfg)
         journal = engine.run(ticks, warm_df, journal)
         data_info["ticks_source"] = ticks_desc
+        data_info["ticks_requested_window"] = f'{cfg["window_start"]}..{cfg["window_end"]}'
         data_info["ticks_count"] = int(len(ticks))
         data_info["ticks_first"] = pd.Timestamp(ticks["time"].iloc[0]).isoformat(sep=" ")
         data_info["ticks_last"] = pd.Timestamp(ticks["time"].iloc[-1]).isoformat(sep=" ")
