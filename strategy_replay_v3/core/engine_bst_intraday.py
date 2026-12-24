@@ -144,17 +144,14 @@ class OpenSignalEngine:
                 act_stop = position.stop
                 exit_ref = None
                 exit_kind = None
-                if session_last.get(ts.date()) == i:
-                    if (ts.hour, ts.minute) == (22, 59):
-                        exit_ref, exit_kind = o[i], "session_cutoff"
-                    else:
-                        exit_ref, exit_kind = c[i], "session_last_bar_close"
-                elif position.entry_time != t and o[i] <= act_stop:
-                    exit_ref = o[i]          # гэп: выход по первой доступной цене
-                    exit_kind = "gap"
+                if position.entry_time != t and o[i] <= act_stop:
+                    exit_ref, exit_kind = o[i], "gap"
+                elif session_last.get(ts.date()) == i and (ts.hour, ts.minute) == (22, 59):
+                    exit_ref, exit_kind = o[i], "session_cutoff"
                 elif l[i] <= act_stop:
-                    exit_ref = act_stop
-                    exit_kind = "stop"
+                    exit_ref, exit_kind = act_stop, "stop"
+                elif session_last.get(ts.date()) == i:
+                    exit_ref, exit_kind = c[i], "session_last_bar_close"
                 if exit_ref is not None:
                     exit_exec = sell_exec_price(exit_ref, self.slip, self.step, self.dec)
                     costs = position.close_costs(exit_ref, exit_exec)
