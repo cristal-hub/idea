@@ -86,6 +86,7 @@ def summarize(cfg, journal, execution_mode, runtime_s, data_info):
         "exits_initial_stop": sum(1 for t in closed if t["exit_reason"] == "initial_stop"),
         "exits_breakeven": sum(1 for t in closed if t["exit_reason"] == "breakeven"),
         "exits_trailing": sum(1 for t in closed if t["exit_reason"] == "trailing"),
+        "exits_session_close": sum(1 for t in closed if t["exit_reason"] == "session_close"),
         "rejected_entries_by_reason": reasons_cnt,
         "bst_flip_up_signals_total": sum(1 for r in journal.rejections),
         "bst_flip_up_bought": sum(1 for r in journal.rejections if r[3] in
