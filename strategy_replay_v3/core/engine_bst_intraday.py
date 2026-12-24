@@ -74,6 +74,7 @@ class OpenSignalEngine:
             if 7 <= ts.hour and (ts.hour, ts.minute) <= (22, 59):
                 session_last[ts.date()] = j
 
+        session_date = None
         for i in range(n):
             t = times[i]
             in_window = True
@@ -86,7 +87,7 @@ class OpenSignalEngine:
             in_window = in_window and (7, 0) <= (ts.hour, ts.minute) < (22, 59)
 
             # БСТ на первом тике; МСТ и MACD обработаны на предыдущем закрытии.
-            if i > 0:
+            if i > 0 and in_window:
                 prev_fast = _dir(fast_dir[i - 1])
                 cur_fast = _dir(opening_fast[i])
                 if prev_fast is not None and cur_fast is not None and prev_fast != cur_fast:
@@ -128,6 +129,17 @@ class OpenSignalEngine:
                         "вход отклонён (ТЗ §8)")
                     pending = None
                 else:
+                    # Защитная проверка: ни один старый или отменённый сигнал
+                    # не должен превратиться в покупку.
+                    stimes = pending["signal_times"]
+                    if not (sm.state == "ARMED" and sm.mst_dir == "up"
+                            and sm.macd_state == "above"
+                            and all(stimes[k] is not None and
+                                    pd.Timestamp(stimes[k]).date() == ts.date()
+                                    for k in ("mst", "macd", "bst"))
+                            and stimes["mst"] <= stimes["macd"] <= stimes["bst"]
+                            and stimes["bst"] == t):
+                        raise RuntimeError(f"Некорректная последовательность сигналов: {stimes}")
                     position = Position(cfg, pending["signal_times"],
                                         pending["signal_price"],
                                         entry_time=t, entry_ref=o[i],
@@ -184,7 +196,10 @@ class OpenSignalEngine:
 
             # ---------- 3. события индикаторов на ЗАКРЫТОЙ свече i ---------- #
             # (сигналы известны только после закрытия свечи; вход — на следующей)
-            if i == 0:
+            # Вне торговой сессии события не вооружают автомат.
+            # Сигнал закрытия последней разрешённой минуты можно учитывать
+            # только в этой сессии; завтра автомат всё равно сбрасывается.
+            if i == 0 or not in_window:
                 continue
             prev_slow, cur_slow = _dir(slow_dir[i - 1]), _dir(slow_dir[i])
             prev_fast, cur_fast = _dir(fast_dir[i - 1]), _dir(fast_dir[i])
