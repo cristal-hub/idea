@@ -43,6 +43,7 @@ class OpenSignalEngine:
         self.dec = int(cfg.get("decimals", 2))
 
     def run(self, df, ind, journal):
+        print("BST_OPEN_INTRADAY build: session-reset-v2")
         cfg = self.cfg
         o = df["open"].to_numpy(dtype=float)
         h = df["high"].to_numpy(dtype=float)
