@@ -134,6 +134,10 @@ class IntrabarEngine:
                 in_window = False
             if we is not None and ts >= we:
                 in_window = False
+            # То же окно входа, что в BST_OPEN_INTRADAY (MSK).
+            import pandas as pd
+            clock = pd.Timestamp(ts)
+            in_window = in_window and (7, 0) <= (clock.hour, clock.minute) < (22, 59)
 
             # --- 2a. закрытие предыдущей формирующейся минуты --- #
             if cur_minute is None:
@@ -152,7 +156,12 @@ class IntrabarEngine:
                 exec_price = buy_exec_price(price, self.slip, self.step, self.dec)
                 st_val = pending["st_line"]
                 qty = buy_quantity(cfg["capital"], exec_price, self.fee, int(cfg["lot"]))
-                if qty < int(cfg["lot"]):
+                if not in_window:
+                    journal.log_bst_signal(ts, price, 0, "rejected_at_execution",
+                        {"in_window": False, "machine_state": sm.state}, ["out_of_window"],
+                        sm.state, "исполнение вне торгового окна отменено")
+                    pending = None
+                elif qty < int(cfg["lot"]):
                     journal.log_bst_signal(
                         ts, price, 0, "rejected_at_execution",
                         {"mst_up": True, "mst_gate_open": True, "macd_armed": True,
