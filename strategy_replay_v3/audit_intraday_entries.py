@@ -39,7 +39,7 @@ def main():
         mst = ind["st_slow_dir"][i-1]
         macd = ind["macd_line"][i-1] > ind["macd_signal"][i-1]
         bst = ind["st_fast_dir"][i-1] == "down" and op[i] == "up"
-        ok = same_day and mt <= mc <= bt == t and mst == "up" and macd and bst
+        ok = same_day and max(mt, mc) <= bt == t and mst == "up" and macd and bst
         rows.append({"trade_id":tr["trade_id"], "entry_time":str(t),
             "mst_signal_time":str(mt),"macd_cross_time":str(mc),"bst_signal_time":str(bt),
             "entry_ref":tr["entry_reference_price"], "net_pnl":tr["net_pnl"],
