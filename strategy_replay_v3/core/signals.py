@@ -32,6 +32,8 @@ class SignalProcessor:
                             self.journal.log_event(t, ind, _ev, _p, _c, mb, ma, price, d, comment))
         if cur_dir == "up":
             self.last_mst_up_time = t
+        else:
+            self.last_mst_up_time = None
 
     def macd(self, t, price, prev_line, prev_sig, line, sig):
         rel_prev = "above" if prev_line > prev_sig else "not_above"
@@ -50,8 +52,10 @@ class SignalProcessor:
                                    "above" if _c == "up" else "below",
                                    mb, ma, price, d,
                                    "пересечение MACD сигнальной линии"))
-        if dec == "armed":
+        if cross == "up":
             self.last_arm_time = t
+        else:
+            self.last_arm_time = None
 
     def bst(self, t, price, prev_dir, cur_dir, st_line, in_window, position_open,
             entry_handler, exec_comment):
