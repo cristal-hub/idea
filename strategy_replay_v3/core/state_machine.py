@@ -52,7 +52,7 @@ class EntryStateMachine:
         decision = "observed"
         if direction == "up":
             if self.state in (WAIT_MST,):
-                self.state = WAIT_MACD
+                self.state = ARMED if self.macd_state == "above" else WAIT_MACD
                 self.cycle_locked = False
                 decision = "gate_open"
             elif self.state == IN_POSITION:
