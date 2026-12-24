@@ -187,37 +187,6 @@ class OpenSignalEngine:
                     and not np.isnan(m_line[i - 1]) and not np.isnan(m_sig[i - 1])):
                 proc.macd(t, c[i], m_line[i - 1], m_sig[i - 1], m_line[i], m_sig[i])
 
-            # --- 3c. быстрый Supertrend --- #
-            if cur_fast is not None and prev_fast is not None and prev_fast != cur_fast:
-                if cur_fast == "up":
-                    if i >= n - 1:
-                        # сигнал на последней свече данных — исполнять некуда
-                        decision, reasons, flags = sm.evaluate_bst_flip_up(
-                            position_open=True, in_window=in_window)
-                        journal.log_bst_signal(t, c[i], 0, "rejected", flags,
-                                               ["no_next_candle"], sm.state,
-                                               "сигнал на последней свече данных — входить некуда")
-                        journal.log_event(t, "BST", "flip_up", prev_fast, cur_fast,
-                                          flags["machine_state"], sm.state, c[i],
-                                          "reject", "no_next_candle")
-                    else:
-                        def entry_handler(_t, signal_times, st_line, price, _i=i):
-                            nonlocal pending
-                            pending = {
-                                "signal_times": signal_times,
-                                "st_line": round_step(slow_line[_i], self.step, False, self.dec),
-                                "signal_price": price,
-                            }
-                        proc.bst(t, c[i], prev_fast, cur_fast,
-                                 round_step(slow_line[i], self.step, False, self.dec),
-                                 in_window,
-                                 position_open=(position is not None) or (pending is not None),
-                                 entry_handler=entry_handler,
-                                 exec_comment="вход одобрен; исполнение по открытию следующей свечи")
-                else:
-                    proc.bst(t, c[i], prev_fast, cur_fast, None, in_window, False,
-                             entry_handler=None, exec_comment="")
-
         journal.open_position = _open_position_info(position, df)
         return journal
 
