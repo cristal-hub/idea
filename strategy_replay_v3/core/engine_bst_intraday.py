@@ -43,7 +43,7 @@ class OpenSignalEngine:
         self.dec = int(cfg.get("decimals", 2))
 
     def run(self, df, ind, journal):
-        print("BST_OPEN_INTRADAY build: session-reset-v2")
+        print("BST_OPEN_INTRADAY build: unordered-mst-macd-v3")
         cfg = self.cfg
         o = df["open"].to_numpy(dtype=float)
         h = df["high"].to_numpy(dtype=float)
@@ -145,7 +145,7 @@ class OpenSignalEngine:
                             and all(stimes[k] is not None and
                                     pd.Timestamp(stimes[k]).date() == ts.date()
                                     for k in ("mst", "macd", "bst"))
-                            and stimes["mst"] <= stimes["macd"] <= stimes["bst"]
+                            and max(stimes["mst"], stimes["macd"]) <= stimes["bst"]
                             and stimes["bst"] == t):
                         raise RuntimeError(f"Некорректная последовательность сигналов: {stimes}")
                     position = Position(cfg, pending["signal_times"],
