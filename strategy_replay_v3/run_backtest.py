@@ -25,6 +25,7 @@ from core.config import load_profile
 from core.data import load_candles, warmup_window_split
 from core.engine_closed_bar import ClosedBarEngine
 from core.engine_bst_open import OpenSignalEngine
+from core.engine_bst_intraday import OpenSignalEngine as IntradayOpenEngine
 from core.engine_intrabar import IntrabarEngine
 from core.indicators import supertrend, macd
 from core.journal import RunJournal
@@ -75,7 +76,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", dest="config", default=None, help="путь к YAML-профилю")
     ap.add_argument("--mode", dest="mode", default="CLOSED_BAR",
-                    choices=["CLOSED_BAR", "BST_OPEN", "INTRABAR"], help="режим исполнения (ТЗ §5)")
+                    choices=["CLOSED_BAR", "BST_OPEN", "BST_OPEN_INTRADAY", "INTRABAR"], help="режим исполнения (ТЗ §5)")
     ap.add_argument("--no-slippage", dest="no_slippage", action="store_true",
                     help="диагностический прогон: без проскальзывания, комиссия остаётся")
     ap.add_argument("--ticks", default=None,
@@ -111,15 +112,23 @@ def main():
     t0 = time.perf_counter()
     data_info = data_info_from(df, cfg)
 
-    if args.mode in ("CLOSED_BAR", "BST_OPEN"):
+    if args.mode in ("CLOSED_BAR", "BST_OPEN", "BST_OPEN_INTRADAY"):
         ind = compute_indicators(df, cfg)
-        engine = OpenSignalEngine(cfg) if args.mode == "BST_OPEN" else ClosedBarEngine(cfg)
+        if args.mode == "BST_OPEN_INTRADAY":
+            cfg["_intraday_session"] = True
+            engine = IntradayOpenEngine(cfg)
+        else:
+            engine = OpenSignalEngine(cfg) if args.mode == "BST_OPEN" else ClosedBarEngine(cfg)
         journal = engine.run(df, ind, journal)
         data_info["mode_note"] = ("сигналы только по закрытым свечам; вход по открытию "
                                   "следующей свечи (ТЗ §5, режим 1)")
-        if args.mode == "BST_OPEN":
+        if args.mode in ("BST_OPEN", "BST_OPEN_INTRADAY"):
             data_info["mode_note"] = ("БСТ на первом тике минуты (open); МСТ и MACD по предыдущим закрытым свечам; "
                                       "стопы по OHLC, изменения защиты со следующей свечи. Не тиковый тест.")
+        if args.mode == "BST_OPEN_INTRADAY":
+            data_info["session_note"] = ("MSK 07:00–22:59; вход до 22:59, выход по open 22:59. "
+                "Если свечи 22:59 нет — close последней доступной свечи до 22:59. "
+                "Внутрисессионные гэпы сохраняются; ночного переноса нет.")
     else:
         # ---- INTRABAR: строго по реальным тикам ---- #
         ticks = None
